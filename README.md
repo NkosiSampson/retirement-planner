@@ -1,5 +1,9 @@
 # When should I retire?
 
+[![Open the app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://when-to-retire.streamlit.app)
+
+**Live app:** https://when-to-retire.streamlit.app
+
 A Streamlit planner for the 62 / 65 / 67 / 70 question: Social Security claiming age,
 403(b) withdrawals, federal and California taxes, the Social Security earnings test,
 health insurance before Medicare, required withdrawals, and how long savings last.
