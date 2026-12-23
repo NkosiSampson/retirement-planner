@@ -15,13 +15,18 @@ from retirement_core import (
 )
 
 # ---------------------------------------------------------------- UI
+# This file only builds the screens. All the math lives in retirement_core.py.
+
+# Page setup and title
 st.set_page_config(page_title="When should I retire?", page_icon="🌅", layout="wide")
 st.title("When should I retire? 62 · 65 · 67 · 70")
 st.caption("Social Security timing, 403(b) withdrawals, taxes, the gap before Medicare, and "
            "how long the money lasts. All amounts in today's dollars; 2026 rules, single filer, California.")
 
+# Formats a number as dollars with commas, e.g. 24480 -> "$24,480"
 money = lambda v: f"${v:,.0f}"
 
+# ---- Sidebar: every input you can change. Defaults are sample numbers.
 with st.sidebar:
     st.header("You")
     age = st.number_input("Age at the start of the plan", 50, 75, 59)
@@ -58,19 +63,23 @@ with st.sidebar:
     medicare_monthly = st.number_input("Medicare B + D + Medigap from 65 ($/month)", 0, 2_000, 450, step=25)
     oop = st.number_input("Out-of-pocket medical ($/yr)", 0, 50_000, 2_500, step=250)
 
+# Bundle all the inputs into one dict that the simulation functions read
 p = dict(age=age, start_year=start_year, plan_age=plan_age, salary=salary, contrib=contrib,
          employer_health=employer_health, pays_ss_tax=pays_ss_tax, pt_wages=pt_wages, pt_until=pt_until,
          b403=b403, savings=savings, real_return=real_return, ss62=ss62, rmd_age=rmd_age,
          spend_now=spend_now, ret_pct=ret_pct, late_age=late_age, late_factor=late_factor,
          mkt_premium=mkt_premium, use_aca=use_aca, medicare_monthly=medicare_monthly, oop=oop)
 
+# ---- The two main decisions: when to stop working and when to claim Social Security
 c1, c2 = st.columns(2)
 retire_age = c1.slider("Stop full-time work at", max(55, age), 72, max(62, age))
 claim_age = c2.slider("Start Social Security at", 62, 70, 62)
 
+# Run the plan for the chosen ages, and find the most you could spend without running out
 df, broke_age, ss_m = simulate(p, retire_age, claim_age)
 sustain = sustainable_spend(p, retire_age, claim_age)
 
+# ---- Headline numbers across the top
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("Social Security", f"{money(ss_m)}/mo", f"{ss_factor(claim_age)/ss_factor(70):.0%} of the age-70 amount",
           delta_color="off")
@@ -79,9 +88,11 @@ m3.metric(f"Left at {plan_age}", money(df['Total'].iloc[-1]))
 m4.metric("Most you could spend in retirement", f"{money(sustain/12)}/mo",
           f"you planned {money(spend_now*ret_pct/12)}/mo", delta_color="off")
 
+# ---- Five tabs of detail
 tab1, tab2, tab3, tab4, tab5 = st.tabs(["📈 Projection", "🧮 Compare retirement ages",
                                          "🕰️ Social Security 62–70", "🏥 Gap before Medicare", "✅ Fact check"])
 
+# Tab 1: savings chart over time, warnings, and the full year-by-year table
 with tab1:
     long = df.melt(id_vars="Age", value_vars=["403(b) balance", "Savings balance"],
                    var_name="Account", value_name="Balance")
@@ -109,6 +120,7 @@ with tab1:
     st.dataframe(show.style.format("{:,.0f}", subset=show.columns.drop("Working")), width="stretch")
     st.download_button("Download projection (CSV)", df.to_csv(index=False), "retirement_projection.csv")
 
+# Tab 2: run every combination of retirement age x claiming age and show a heatmap
 with tab2:
     st.write("Every combination of when you stop working and when you claim, with the same spending.")
     retire_opts = [a for a in range(max(60, age), 71) if a >= age]
@@ -134,11 +146,14 @@ with tab2:
     st.altair_chart(heat + text, width="stretch")
     st.caption("Cells show what's left at the end of the plan, or the age the savings run out.")
 
+# Tab 3: Social Security at each claiming age, totals by age, and catch-up (break-even) ages
 with tab3:
     pia = ss62 / ss_factor(62)
     rows = []
     for c in range(62, 71):
         b = pia * ss_factor(c)
+        # Catch-up age: when total benefits from claiming at c equal total from claiming at 62.
+        # Solves b x (A - c) = ss62 x (A - 62) for A.
         be = None if c == 62 else (b * c - ss62 * 62) / (b - ss62)
         rows.append({"Claim at": c, "Monthly": b, "% of age-70 amount": ss_factor(c) / ss_factor(70),
                      "Total by 80": b * 12 * max(0, 80 - c), "Total by 85": b * 12 * max(0, 85 - c),
@@ -157,6 +172,7 @@ with tab3:
   {money(EARNINGS_TEST_LIMIT)}/yr in wages, $1 of benefits is held back for every $2 you earn until 67.
 """)
 
+# Tab 4: health costs before Medicare, showing how income drives the subsidy
 with tab4:
     st.write("Health costs by age for this plan. Before 65 the premium is estimated with the "
              "2026 subsidy rules, which look at **that year's** income, not what you earned before.")
@@ -176,6 +192,7 @@ with tab4:
   until 65, which would close this gap entirely.
 """)
 
+# Tab 5: common misconceptions vs. how the 2026 rules actually work
 with tab5:
     st.markdown(f"""
 | What came up | How it actually works (2026) |
