@@ -147,7 +147,14 @@ def bracket_tax(income: float, brackets) -> float:
 
 def taxable_social_security(other_income: float, ss: float) -> float:
     """How many dollars of Social Security the IRS counts as taxable income."""
-    # "Provisional income" = your other income + half your Social Security
+    # "Provisional income" (SSA calls it "combined income") = your other income
+    # + half your Social Security. SSA's page says "earned income", but the IRS
+    # rule counts ALL other income, including 403(b) withdrawals, so this uses that.
+    # (Also counts tax-exempt interest, which this app doesn't ask for.)
+    #   https://www.ssa.gov/benefits/retirement/planner/taxes.html#:~:text=combined%20income%20%2850%25%20of%20your%20benefit%20amount%20plus%20any%20other%20earned%20income%29
+    #   "combined income (50% of your benefit amount plus any other earned income)"  (link highlights it)
+    #   https://www.irs.gov/publications/p915#:~:text=the%20total%20of%20one%2Dhalf%20of%20your%20benefits%20plus%20your%20other%20income
+    #   "the total of one-half of your benefits plus your other income"  (link highlights it)
     prov = other_income + 0.5 * ss
     if prov <= 25_000:               # under $25k: none of it is taxed
         return 0.0
