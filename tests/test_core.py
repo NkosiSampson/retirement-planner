@@ -101,3 +101,13 @@ def test_sample_plan_results():
     assert broke == 91
     _, broke, _ = simulate(SAMPLE, retire_age=65, claim_age=67)
     assert broke is None
+
+
+def test_rmd_divisors_match_irs_table_iii():
+    # Spot-check against IRS Pub 590-B, Appendix B, Table III (Uniform Lifetime)
+    from retirement_core import RMD_DIVISOR, RMD_DIVISOR_120_PLUS
+    assert RMD_DIVISOR[75] == 24.6
+    assert RMD_DIVISOR[90] == 12.2
+    assert RMD_DIVISOR[105] == 4.6
+    assert RMD_DIVISOR_120_PLUS == 2.0
+    assert all(RMD_DIVISOR[a] > RMD_DIVISOR[a + 1] for a in range(72, 119))  # always shrinking

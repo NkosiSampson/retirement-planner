@@ -77,7 +77,7 @@ For the rest, open the link and press Ctrl+F (Cmd+F on Mac) to find the quote.
 | [ACA subsidy schedule 2026 (pay up to 9.96% of income)](https://www.irs.gov/pub/irs-drop/rp-25-25.pdf) | "At least 300% but not more than 400%" |
 | [No ACA subsidy above 400% of the poverty line](https://tax.thomsonreuters.com/news/premium-tax-credit-changes-ahead/#:~:text=Eligibility%20will%20be%20limited%20to%20taxpayers%20with%20incomes%20up%20to%20400%25%20FPL.) ✨ | "Eligibility will be limited to taxpayers with incomes up to 400% FPL." |
 | [RMD = prior Dec 31 balance / life expectancy factor](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs#:~:text=dividing%20the%20prior%20December%2031%20balance) ✨ | "dividing the prior December 31 balance" |
-| [Uniform Lifetime Table](https://www.irs.gov/publications/p590b) | "Uniform Lifetime" |
-| [RMDs start at 75 for those turning 73 after 2032](https://www.everycrsreport.com/files/2024-08-29_IF12750_c9f2f3ecf17271c511572ec3adcbd0bb8653fbe2.pdf) | "to 75 for individuals who turn age 73 after" |
+| [RMD divisors: Pub 590-B, Appendix B, Table III](https://www.irs.gov/publications/p590b#:~:text=Appendix%20B.%20Uniform%20Lifetime%20Table) ✨ | "Appendix B. Uniform Lifetime Table" |
+| [RMD starting age 75 (age only, not the divisors)](https://www.everycrsreport.com/files/2024-08-29_IF12750_c9f2f3ecf17271c511572ec3adcbd0bb8653fbe2.pdf) | "to 75 for individuals who turn age 73 after" |
 | [Medicare surcharge (IRMAA) above $109,000](https://www.ssa.gov/benefits/medicare/medicare-premiums.html) | "$109,000" |
 | [IRMAA uses income from two years earlier](https://www.ssa.gov/benefits/medicare/medicare-premiums.html#:~:text=this%20information%20is%20from%20a%20tax%20return%20filed%20in%202025%20for%20tax%20year%202024) ✨ | "this information is from a tax return filed in 2025 for tax year 2024" |

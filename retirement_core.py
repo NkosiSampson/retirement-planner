@@ -88,19 +88,28 @@ FPL_SINGLE = 15_650           # poverty line used for 2026 marketplace coverage 
 ACA_SCHEDULE = [(1.33, .0210, .0210), (1.50, .0314, .0419), (2.00, .0419, .0660),
                 (2.50, .0660, .0844), (3.00, .0844, .0996), (4.00, .0996, .0996)]
 
-# Required minimum distributions: IRS Uniform Lifetime Table.
-# Each year's required withdrawal = balance / divisor for your age.
+# Required minimum distributions (RMDs)
+# Each year's required withdrawal = last Dec 31 balance / the divisor for your age.
 #   https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs#:~:text=dividing%20the%20prior%20December%2031%20balance
 #   "dividing the prior December 31 balance"  (link highlights it)
-#   https://www.irs.gov/publications/p590b
-#   "Uniform Lifetime"  (Ctrl+F)
-# Starting age is 75 for people born in 1960 or later (they turn 73 after 2032):
-#   https://www.everycrsreport.com/files/2024-08-29_IF12750_c9f2f3ecf17271c511572ec3adcbd0bb8653fbe2.pdf
-#   "to 75 for individuals who turn age 73 after"  (Ctrl+F)
+#
+# Divisors: IRS Publication 590-B, Appendix B, Table III (Uniform Lifetime).
+# The link jumps to the table; every age/divisor pair below is in it.
+#   https://www.irs.gov/publications/p590b#:~:text=Appendix%20B.%20Uniform%20Lifetime%20Table
+#   "Appendix B. Uniform Lifetime Table"  (link highlights it)
 RMD_DIVISOR = {72: 27.4, 73: 26.5, 74: 25.5, 75: 24.6, 76: 23.7, 77: 22.9, 78: 22.0,
                79: 21.1, 80: 20.2, 81: 19.4, 82: 18.5, 83: 17.7, 84: 16.8, 85: 16.0,
                86: 15.2, 87: 14.4, 88: 13.7, 89: 12.9, 90: 12.2, 91: 11.5, 92: 10.8,
-               93: 10.1, 94: 9.5, 95: 8.9, 96: 8.4, 97: 7.8, 98: 7.3, 99: 6.8, 100: 6.4}
+               93: 10.1, 94: 9.5, 95: 8.9, 96: 8.4, 97: 7.8, 98: 7.3, 99: 6.8, 100: 6.4,
+               101: 6.0, 102: 5.6, 103: 5.2, 104: 4.9, 105: 4.6, 106: 4.3, 107: 4.1,
+               108: 3.9, 109: 3.7, 110: 3.5, 111: 3.4, 112: 3.3, 113: 3.1, 114: 3.0,
+               115: 2.9, 116: 2.8, 117: 2.7, 118: 2.5, 119: 2.3}
+RMD_DIVISOR_120_PLUS = 2.0    # "120 and over" row of the same table
+#
+# Starting AGE (not the divisors): 75 if born in 1960 or later, because those
+# people turn 73 after 2032. Source is a Congressional Research Service report:
+#   https://www.everycrsreport.com/files/2024-08-29_IF12750_c9f2f3ecf17271c511572ec3adcbd0bb8653fbe2.pdf
+#   "to 75 for individuals who turn age 73 after"  (Ctrl+F)
 
 # Medicare surcharge (IRMAA) starts above this income, looked at 2 years back
 #   https://www.ssa.gov/benefits/medicare/medicare-premiums.html
@@ -285,7 +294,7 @@ def simulate(p: dict, retire_age: int, claim_age: int, ret_spend: float | None =
             spend = base_ret_spend * (p["late_factor"] if age >= p["late_age"] else 1.0)
 
         # --- required minimum distribution from the 403(b), if you're old enough
-        rmd = bal403 / RMD_DIVISOR.get(age, 6.0) if age >= p["rmd_age"] else 0.0
+        rmd = bal403 / RMD_DIVISOR.get(age, RMD_DIVISOR_120_PLUS) if age >= p["rmd_age"] else 0.0
         fica = payroll_tax(wages, p["pays_ss_tax"])
 
         def outcome(w):
