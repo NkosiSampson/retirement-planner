@@ -9,6 +9,7 @@ import pandas as pd
 import altair as alt
 import streamlit as st
 
+import retirement_core as rc
 from retirement_core import (
     EARNINGS_TEST_LIMIT, FPL_SINGLE, IRMAA_THRESHOLD,
     simulate, ss_factor, sustainable_spend,
@@ -89,8 +90,9 @@ m4.metric("Most you could spend in retirement", f"{money(sustain/12)}/mo",
           f"you planned {money(spend_now*ret_pct/12)}/mo", delta_color="off")
 
 # ---- Five tabs of detail
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["📈 Projection", "🧮 Compare retirement ages",
-                                         "🕰️ Social Security 62–70", "🏥 Gap before Medicare", "✅ Fact check"])
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(["📈 Projection", "🧮 Compare retirement ages",
+                                         "🕰️ Social Security 62–70", "🏥 Gap before Medicare", "✅ Fact check",
+                                               "📘 Rules & strategies"])
 
 # Tab 1: savings chart over time, warnings, and the full year-by-year table
 with tab1:
@@ -207,3 +209,187 @@ with tab5:
 """)
     st.caption("Tax figures are approximations (no credits, itemizing or local taxes). Check numbers "
                "with SSA (ssa.gov/myaccount), CalSTRS/CalPERS if you have a pension, and a tax professional.")
+
+
+# Tab 6: the rules behind the app, plus legal ways to use them, each with its source.
+# Numbers come from retirement_core.py where possible, so they stay in sync with the math.
+with tab6:
+    st.write("The rules the app uses, in plain words, plus legal ways people use them. "
+             "General information, not tax or financial advice. Tap a section to open it.")
+
+    pct62_70 = rc.ss_factor(62) / rc.ss_factor(70)
+    pct67_70 = rc.ss_factor(67) / rc.ss_factor(70)
+
+    st.subheader("Rules")
+
+    with st.expander("Social Security: when you claim"):
+        st.markdown(f"""
+- **Full retirement age is {rc.FRA}** if you were born in 1960 or later.
+- **Claiming early** cuts your check for life: 5/9 of 1% a month for the first 36 months early,
+  then 5/12 of 1% a month. At 62 you get **70%** of the full benefit.
+- **Waiting past {rc.FRA}** adds 2/3 of 1% a month (**8% a year**), up to **124% at 70**. Nothing extra after 70.
+- Compared with waiting until 70: 62 pays about **{pct62_70:.0%}**, and {rc.FRA} pays about **{pct67_70:.0%}**.
+
+Sources: [SSA: early or late retirement](https://www.ssa.gov/OACT/quickcalc/early_late.html) ·
+[SSA: delayed retirement credits](https://www.ssa.gov/benefits/retirement/planner/delayret.html)
+""")
+
+    with st.expander("Social Security: working while you collect (earnings test)"):
+        st.markdown(f"""
+- Before {rc.FRA}, if you earn more than **{money(rc.EARNINGS_TEST_LIMIT)}** a year from work,
+  Social Security holds back **$1 for every $2** over the limit.
+- Only **wages** count, not 403(b) withdrawals, savings or investment income.
+- Held-back money isn't lost: at {rc.FRA} your check is **recalculated higher for life**, as if you had claimed later.
+- From {rc.FRA} on, there's **no limit**. Earn as much as you like.
+
+Sources: [SSA: earnings limit](https://www.ssa.gov/faqs/en/questions/KA-01921.html) ·
+[SSA: getting benefits while working](https://www.ssa.gov/benefits/retirement/planner/whileworking.html)
+""")
+
+    with st.expander("Social Security: changing your mind"):
+        st.markdown(f"""
+- **Undo within 12 months:** you can withdraw your application once, by paying back everything
+  you (and your family) received. It's then as if you never claimed.
+- **Pause between {rc.FRA} and 70:** you can suspend payments and earn 8% a year in delay credits,
+  with nothing to pay back. The early-claiming cut stays.
+- Between those two windows, you can't stop it yourself.
+
+Source: [SSA: withdrawing your application](https://www.ssa.gov/benefits/retirement/planner/withdrawal.html)
+""")
+
+    with st.expander("Taxes on Social Security"):
+        st.markdown("""
+- **Combined income** = your other income (including 403(b) withdrawals and tax-exempt interest)
+  **+ half your Social Security**.
+- Single filer: under **$25,000** none is taxed; **$25,000–$34,000** up to 50% is taxable;
+  over **$34,000** up to 85% is taxable. Never more than 85%.
+- These thresholds **aren't adjusted for inflation**.
+- **California doesn't tax Social Security.**
+
+Sources: [SSA: must I pay taxes on benefits?](https://www.ssa.gov/faqs/en/questions/KA-02471.html) ·
+[IRS Publication 915](https://www.irs.gov/publications/p915)
+""")
+
+    with st.expander("Income tax basics (2026, single)"):
+        st.markdown(f"""
+- **Standard deduction:** {money(rc.FED_STD)}, plus {money(rc.FED_65_EXTRA)} more at 65+.
+- **Senior deduction:** an extra {money(rc.SENIOR_BONUS)} at 65+, for tax years 2025–{rc.SENIOR_BONUS_LAST_YEAR} only.
+  It shrinks by 6% of income over {money(rc.SENIOR_BONUS_PHASEOUT)}.
+- **Brackets:** 10% up to $12,400, 12% up to $50,400, 22% up to $105,700, and higher above that.
+  Each rate applies only to the slice of income in that bracket.
+- **Payroll tax** (7.65%) applies to **wages only**, not to 403(b) withdrawals or Social Security.
+  403(b) contributions lower income tax but not payroll tax.
+
+Sources: [IRS: 2026 tax brackets](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill) ·
+[IRS: senior deduction](https://www.irs.gov/node/156821) ·
+[SSA: 2026 payroll tax](https://www.ssa.gov/news/en/cola/factsheets/2026.html)
+""")
+
+    with st.expander("Your 403(b)"):
+        st.markdown(f"""
+- It's **pre-tax**: every withdrawal is taxed as regular income (federal and California).
+- **No penalty from 59½.** Before that, there's a 10% federal penalty plus **2.5% in California**.
+- **Age-55 exception:** if you leave that employer in or after the year you turn 55, that employer's
+  plan can pay out penalty-free. It doesn't apply to IRAs, so rolling the 403(b) into an IRA before 59½ loses it.
+- **Required withdrawals start at 75** (born 1960 or later). Each year's minimum is last
+  Dec 31's balance divided by the IRS divisor for your age (24.6 at 75, 12.2 at 90).
+
+Sources: [IRS Topic 558: early withdrawals](https://www.irs.gov/taxtopics/tc558) ·
+[FTB: California's 2.5%](https://www.ftb.ca.gov/file/personal/income-types/early-distributions.html) ·
+[IRS Pub 590-B, Table III](https://www.irs.gov/publications/p590b)
+""")
+
+    with st.expander("Health insurance before 65 (Covered California)"):
+        st.markdown(f"""
+- Subsidies are based on **that year's expected income**, not what you used to earn.
+- Income here means AGI **plus all Social Security** (even the untaxed part) plus tax-exempt interest.
+- Up to **400% of the poverty line** (about **{money(4 * rc.FPL_SINGLE)}** for one person), you pay at most
+  about 10% of income for a benchmark silver plan.
+- **Over that line, no subsidy at all.** The extra help that removed this cliff ended after 2025.
+- Under about 138% of the poverty line, you'd usually get **Medi-Cal** instead.
+
+Sources: [Covered California: estimating income](https://coveredca.com/support/financial-help/estimate-income) ·
+[HealthCare.gov: income rules](https://www.healthcare.gov/income-and-household-information/)
+""")
+
+    with st.expander("Medicare at 65"):
+        st.markdown(f"""
+- **Part A** (hospital): usually free. **Part B** (doctors): $202.90/month standard in 2026.
+- **Part D** (drugs) and **Medigap** (fills Medicare's gaps) are extra, from private insurers.
+  **Medicare Advantage** is an all-in-one alternative.
+- **Surcharge (IRMAA):** with income over **{money(rc.IRMAA_THRESHOLD)}**, you pay more for Parts B and D.
+  It's based on your income from **two years earlier**.
+
+Sources: [CMS: 2026 Part B premium](https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles) ·
+[SSA: Medicare premiums and income](https://www.ssa.gov/benefits/medicare/medicare-premiums.html)
+""")
+
+    st.subheader("Strategies")
+    st.caption("Legal, common ways to use the rules above. None is a loophole. Most trade money now for money later, "
+               "so whether they pay off depends on how long you live and your other income.")
+
+    with st.expander("Bridge to a bigger Social Security check"):
+        st.markdown(f"""
+Stop working when you like, live on the 403(b) for a few years, and claim Social Security later.
+Each year you wait adds about 7–8% to your check **for life**.
+
+- Waiting from 62 to 70 pays off in total if you live past about **80**.
+- Try it: set **Stop full-time work** to 62 and **Start Social Security** to 70.
+""")
+
+    with st.expander("Use low tax brackets before Social Security and required withdrawals"):
+        st.markdown("""
+In the years between your last paycheck and Social Security, your income can be very low.
+403(b) money withdrawn then is taxed at **10–12%**. Later, Social Security plus required
+withdrawals can push the same dollars into the **22%** bracket and make more of your Social Security taxable.
+
+- Drawing the 403(b) down early also **shrinks your required withdrawals** at 75.
+""")
+
+    with st.expander("Stay under the subsidy cliff before 65"):
+        st.markdown(f"""
+Going $1 over about **{money(4 * rc.FPL_SINGLE)}** of income can cost thousands in lost subsidy.
+
+- Mix sources: cover part of your spending from **already-taxed savings**, which doesn't count as income,
+  and keep 403(b) withdrawals under the line.
+- Claiming Social Security early **adds** to this income, which is another reason to wait until 65+.
+- Check the **Gap before Medicare** tab: it marks years that go over the line.
+""")
+
+    with st.expander("Plan for Medicare's two-year look-back"):
+        st.markdown(f"""
+Your Medicare premium at 65 is based on your income at **63**. A big final-year salary or a large
+withdrawal at 63–64 can trigger the surcharge (over {money(rc.IRMAA_THRESHOLD)}).
+
+- If income dropped because you retired, you can ask SSA to use your newer income
+  (form SSA-44, "life-changing event").
+- The **Projection** tab warns when a surcharge looks likely.
+""")
+
+    with st.expander("Claimed early? You have two ways back"):
+        st.markdown(f"""
+- **Within 12 months:** withdraw your application once, repay what you received, and reclaim later at a higher amount.
+- **At {rc.FRA}–70:** suspend payments to earn 8% a year on top of your reduced check, with nothing to repay.
+""")
+
+    with st.expander("Part-time work before 67"):
+        st.markdown(f"""
+If you've claimed early, keeping wages under **{money(rc.EARNINGS_TEST_LIMIT)}** a year means nothing is held back.
+
+- Earning more isn't a loss: held-back checks come back as a higher payment from {rc.FRA},
+  but slowly, so you come out even around your early 80s.
+- Try it with **Part-time earnings after retiring** in the sidebar.
+""")
+
+    with st.expander("Ask about retiree health benefits"):
+        st.markdown("""
+Some California community college districts pay retiree health coverage until 65.
+If yours does, the cost of retiring before 65 can drop by thousands a year.
+
+- Ask HR what's offered and what service years are required.
+- If you'd have it, uncheck the subsidy box and enter that plan's cost instead.
+""")
+
+    st.caption("Rules change. Check ssa.gov, irs.gov, ftb.ca.gov and coveredca.com, or a tax professional, "
+               "before acting on any of these.")
+
