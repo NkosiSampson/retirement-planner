@@ -533,8 +533,9 @@ Your Medicare premium at 65 is based on your income at 63, so keeping income at 
 
 **The catch**
 - Withdrawing means **repaying everything** you received, and you can only do it once.
-- Pausing means **no checks** while paused, and the monthly check ends up smaller than if you'd waited from
-  the start, though you also got the early years of checks.
+- Pausing means **no checks** while paused. When the pause ends, your monthly check is bigger than before,
+  but still smaller than if you had never claimed early (about **$2,480** vs **$3,543** at 70 in the
+  $2,000-at-62 example). You did also get the early years of checks.
 """)
 
     with st.expander("Part-time work before 67"):
