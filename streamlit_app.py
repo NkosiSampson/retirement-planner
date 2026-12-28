@@ -398,6 +398,7 @@ Sources: [Covered California: estimating income](https://coveredca.com/support/f
   **for life**. Part D adds 1% per month late.
 - The surcharge is a **cliff** too: $1 over a threshold moves you to the next price tier for the whole year.
 - Income at **63** sets your premium at 65, so a big last paycheck or withdrawal then can cost you later.
+- Medicare Advantage often has a lower premium, but can cost more when you're sick and limits your doctors.
 
 **2026 surcharge (single filer):**
 
@@ -409,7 +410,6 @@ Sources: [Covered California: estimating income](https://coveredca.com/support/f
 | Higher | up to about $6,900 |
 
 Example: income of $109,000 at 63 means no surcharge at 65; **$109,001** means about **$1,150** extra that year.
-- Medicare Advantage often has a lower premium, but can cost more when you're sick and limits your doctors.
 
 Sources: [Medicare.gov: avoid late penalties](https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties) ·
 [CMS: 2026 Part B premium](https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles) ·
