@@ -220,6 +220,7 @@ with tab6:
              "General information, not tax or financial advice. Tap a section to open it.")
 
     f62, f67, f70 = rc.ss_factor(62), rc.ss_factor(67), rc.ss_factor(70)
+    EX62 = 2_000   # fixed example amount for this tab; deliberately NOT the sidebar value
 
     def catch_up(early, late):
         """Age when total checks from claiming `late` equal total from claiming `early`."""
@@ -240,12 +241,12 @@ with tab6:
 
 Waiting doesn't make your checks grow over time. It means each check, for the rest of your life,
 is **larger than it would have been if you'd claimed at 62**, but the checks **start later**.
-With your numbers ({money(ss62)}/month at 62):
+Example: someone whose check would be **{money(EX62)} a month at 62**:
 
-| If you wait until | Your monthly check | Compared with claiming at 62 | What you give up first | Waiting catches up at about age |
+| If you wait until | Monthly check | Compared with claiming at 62 | What you give up first | Waiting catches up at about age |
 |---|---|---|---|---|
-| {rc.FRA} | {money(ss62 / f62 * f67)} | {money(ss62 / f62 * f67 - ss62)} more **every month, for life** | {rc.FRA - 62} years of {money(ss62)} checks = **{money(ss62 * 12 * (rc.FRA - 62))}** | **{catch_up(62, 67):.0f}** |
-| 70 | {money(ss62 / f62 * f70)} | {money(ss62 / f62 * f70 - ss62)} more **every month, for life** | 8 years of {money(ss62)} checks = **{money(ss62 * 12 * 8)}** | **{catch_up(62, 70):.0f}** |
+| {rc.FRA} | {money(EX62 / f62 * f67)} | {money(EX62 / f62 * f67 - EX62)} more **every month, for life** | {rc.FRA - 62} years of {money(EX62)} checks = **{money(EX62 * 12 * (rc.FRA - 62))}** | **{catch_up(62, 67):.0f}** |
+| 70 | {money(EX62 / f62 * f70)} | {money(EX62 / f62 * f70 - EX62)} more **every month, for life** | 8 years of {money(EX62)} checks = **{money(EX62 * 12 * 8)}** | **{catch_up(62, 70):.0f}** |
 
 - "Catches up" means the age when the **total** you've collected by waiting equals the total you'd have
   collected by claiming at 62. Live past it and waiting paid more overall; die before it and claiming at 62 paid more.
@@ -412,7 +413,7 @@ Sources: [Medicare.gov: avoid late penalties](https://www.medicare.gov/basics/co
 Stop working when you like, live on the 403(b) for a few years, and claim Social Security later. Each check is then larger than if you'd claimed early, for the rest of your life, but they start later.
 
 **The catch**
-- You give up years of checks ({money(ss62 * 12 * 8)} with your numbers, for 62 → 70). Waiting only comes out ahead in total if you live past about **{catch_up(62, 70):.0f}**.
+- You give up years of checks ({money(EX62 * 12 * 8)} in the {money(EX62)}-at-62 example, for 62 → 70). Waiting only comes out ahead in total if you live past about **{catch_up(62, 70):.0f}**.
 - It **spends the 403(b) faster**, leaving less for emergencies, or for heirs if you die early.
 - A market crash in those first years hurts more, because you're selling investments to live on.
 
