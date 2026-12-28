@@ -206,8 +206,6 @@ with tab4:
   you pay at most about 10% of income for a benchmark silver plan; one dollar over and you pay full price.
 - Income here means AGI **plus all Social Security**, so how much you pull from the 403(b) in
   those years decides your premium. Keeping withdrawals just under the line can save thousands.
-- Worth asking the district: some California college districts pay retiree health benefits
-  until 65, which would close this gap entirely.
 """)
 
 # Tab 5: common misconceptions vs. how the 2026 rules actually work
@@ -548,18 +546,6 @@ If you've claimed early, wages under **{money(rc.EARNINGS_TEST_LIMIT)}** a year 
 - Part-time wages also count toward the **health-subsidy cliff** before 65.
 
 Try it with **Part-time earnings after retiring** in the sidebar.
-""")
-
-    with st.expander("Ask about retiree health benefits"):
-        st.markdown("""
-Some California community college districts pay retiree health coverage until 65, which can save thousands a year
-if you retire earlier.
-
-**The catch**
-- These usually require a minimum number of **years of service**, and some require a minimum age.
-- Coverage typically **ends at 65**, when Medicare starts. Ask HR exactly what's offered.
-
-If you'd have it, uncheck the subsidy box and enter that plan's cost instead.
 """)
 
     st.caption("Rules change. Check ssa.gov, irs.gov, ftb.ca.gov, coveredca.com and medicare.gov, or a tax "
