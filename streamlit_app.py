@@ -312,7 +312,11 @@ Sources: [SSA: earnings limit](https://www.ssa.gov/faqs/en/questions/KA-01921.ht
 - Undoing means **paying back every dollar** you and your family received. After a year of $2,000 checks,
   that's about $24,000. You can only do it **once** in your life.
 - Pausing has nothing to pay back, but you get **no checks** while paused, and the early-claiming cut stays.
-  Claiming at 62 and pausing 67–70 still pays less per month than simply waiting until 70.
+  Pausing adds 8% a year on top of your **already-reduced** check, so the monthly amount never reaches what
+  waiting would have paid. Example: $2,000 at 62, paused 67–70, becomes about **$2,480** a month from 70,
+  vs **$3,543** for someone who waited until 70.
+- That's lower **per month**, not necessarily lower **overall**: you also collected 5 years of checks
+  (about **$120,000**) that the person who waited never got.
 - Between those two windows, there's no way to stop or undo it.
 
 Source: [SSA: withdrawing your application](https://www.ssa.gov/benefits/retirement/planner/withdrawal.html)
@@ -509,7 +513,8 @@ Your Medicare premium at 65 is based on your income at 63, so keeping income at 
 
 **The catch**
 - Withdrawing means **repaying everything** you received, and you can only do it once.
-- Pausing means **no checks** while paused, and it still pays less than having waited from the start.
+- Pausing means **no checks** while paused, and the monthly check ends up smaller than if you'd waited from
+  the start, though you also got the early years of checks.
 """)
 
     with st.expander("Part-time work before 67"):
