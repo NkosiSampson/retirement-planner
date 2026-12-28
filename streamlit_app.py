@@ -372,6 +372,18 @@ Sources: [IRS: 2026 tax brackets](https://www.irs.gov/newsroom/irs-releases-tax-
   penalty-free. It doesn't apply to IRAs.
 - **Required withdrawals start at 75** (born 1960 or later): last Dec 31's balance ÷ the IRS divisor for your age.
 
+**How much you must withdraw** (example: a $300,000 balance on last Dec 31):
+
+| Your age | IRS divisor | Share of the balance | On $300,000 |
+|---|---|---|---|
+| 75 | {rc.RMD_DIVISOR[75]} | {1 / rc.RMD_DIVISOR[75]:.1%} | {money(300_000 / rc.RMD_DIVISOR[75])} |
+| 80 | {rc.RMD_DIVISOR[80]} | {1 / rc.RMD_DIVISOR[80]:.1%} | {money(300_000 / rc.RMD_DIVISOR[80])} |
+| 85 | {rc.RMD_DIVISOR[85]} | {1 / rc.RMD_DIVISOR[85]:.1%} | {money(300_000 / rc.RMD_DIVISOR[85])} |
+| 90 | {rc.RMD_DIVISOR[90]} | {1 / rc.RMD_DIVISOR[90]:.1%} | {money(300_000 / rc.RMD_DIVISOR[90])} |
+| 95 | {rc.RMD_DIVISOR[95]} | {1 / rc.RMD_DIVISOR[95]:.1%} | {money(300_000 / rc.RMD_DIVISOR[95])} |
+
+The share goes up every year. This is the minimum; you can always take more.
+
 **What's easy to miss**
 - The balance **isn't all yours to spend**. Part of it is future income tax. A $400,000 balance might be
   worth roughly $320,000–$360,000 after tax, depending on how and when you withdraw.
