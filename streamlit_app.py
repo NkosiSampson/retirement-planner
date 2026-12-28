@@ -259,6 +259,29 @@ Sources: [SSA: early or late retirement](https://www.ssa.gov/OACT/quickcalc/earl
 [SSA: delayed retirement credits](https://www.ssa.gov/benefits/retirement/planner/delayret.html)
 """)
 
+        # Small chart: how far ahead (or behind) waiting until 70 is vs claiming at 62, by age.
+        # Fixed $2,000-at-62 example (not the sidebar). Checks are counted once a year at the start of the year;
+        # "with returns" assumes money not spent stays invested at that real return.
+        def lead(age, r):
+            yearly62 = EX62 * 12
+            yearly70 = EX62 / f62 * f70 * 12
+            grow = lambda start, amt: sum(amt * (1 + r) ** (age - t) for t in range(start, age))
+            return grow(70, yearly70) - grow(62, yearly62)
+        lead_df = pd.DataFrame([{"Age": a, "Return after inflation": lbl, "Waiting until 70 is ahead by": lead(a, r)}
+                                for a in range(62, 96) for lbl, r in [("0%", 0.0), ("4%", 0.04)]])
+        lead_chart = alt.Chart(lead_df).mark_line(strokeWidth=3).encode(
+            x=alt.X("Age:Q", scale=alt.Scale(domain=[62, 95]), title="Age"),
+            y=alt.Y("Waiting until 70 is ahead by:Q", axis=alt.Axis(format="$,.0f"),
+                    title="Waiting until 70: ahead (+) or behind (−)"),
+            color=alt.Color("Return after inflation:N", scale=alt.Scale(range=["#2f6f9f", "#e07b39"])),
+            tooltip=["Age", "Return after inflation",
+                     alt.Tooltip("Waiting until 70 is ahead by:Q", format="$,.0f")])
+        zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color="gray").encode(y="y:Q")
+        st.altair_chart(lead_chart + zero, width="stretch")
+        st.caption(f"{money(EX62)}-at-62 example. Below zero, claiming at 62 has paid more so far; above zero, waiting "
+                   "until 70 has. Once a line crosses zero it keeps climbing. \"4%\" counts growth on money you "
+                   "didn't have to spend, which pushes the crossover from about 81 to about 87.")
+
     with st.expander("Social Security: working while you collect (earnings test)"):
         st.markdown(f"""
 **The rule**
