@@ -450,6 +450,10 @@ Sources: [Covered California: estimating income](https://coveredca.com/support/f
 
 Example: income of $109,000 at 63 means no surcharge at 65; **$109,001** means about **$1,150** extra that year.
 
+*Table source: [Medicare.gov: 2026 Medicare costs](https://www.medicare.gov/media/5251) (Part B premiums by income) and
+[SSA: 2026 surcharge tables](https://secure.ssa.gov/poms.nsf/lnx/0601101020) (Part D extra). "Extra cost per year"
+is the Part B increase over the $202.90 standard, plus the Part D extra, times 12.*
+
 Sources: [Medicare.gov: avoid late penalties](https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties) ·
 [CMS: 2026 Part B premium](https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles) ·
 [SSA: Medicare premiums and income](https://www.ssa.gov/benefits/medicare/medicare-premiums.html) ·
