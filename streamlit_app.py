@@ -237,18 +237,22 @@ with tab6:
 - **Waiting past {rc.FRA}** adds 2/3 of 1% a month (**8% a year**), up to **124% at 70**. Nothing extra after 70.
 
 **What's easy to miss: a smaller check isn't the same as less money**
-- Claiming early means **more checks**. At 62 you collect 5 years of 70% checks before someone who waits
-  until {rc.FRA} gets anything. That head start is 5 × 70% = **350%** of a year's full benefit.
-- Waiting means **bigger checks later**, and it takes years to make up that head start:
 
-| Compared with claiming at 62 | Head start you'd give up | Extra per year once you claim | Waiting comes out ahead if you live past |
-|---|---|---|---|
-| Claim at {rc.FRA} | 5 years × 70% = 350% | {f67 - f62:.0%} | about **{catch_up(62, 67):.0f}** |
-| Claim at 70 | 8 years × 70% = 560% | {f70 - f62:.0%} | about **{catch_up(62, 70):.0f}** |
+Waiting doesn't make your checks grow over time. It means each check, for the rest of your life,
+is **larger than it would have been if you'd claimed at 62**, but the checks **start later**.
+With your numbers ({money(ss62)}/month at 62):
 
+| If you wait until | Your monthly check | Compared with claiming at 62 | What you give up first | Waiting catches up at about age |
+|---|---|---|---|---|
+| {rc.FRA} | {money(ss62 / f62 * f67)} | {money(ss62 / f62 * f67 - ss62)} more **every month, for life** | {rc.FRA - 62} years of {money(ss62)} checks = **{money(ss62 * 12 * (rc.FRA - 62))}** | **{catch_up(62, 67):.0f}** |
+| 70 | {money(ss62 / f62 * f70)} | {money(ss62 / f62 * f70 - ss62)} more **every month, for life** | 8 years of {money(ss62)} checks = **{money(ss62 * 12 * 8)}** | **{catch_up(62, 70):.0f}** |
+
+- "Catches up" means the age when the **total** you've collected by waiting equals the total you'd have
+  collected by claiming at 62. Live past it and waiting paid more overall; die before it and claiming at 62 paid more.
 - So it comes down to **how long you expect to live**, and whether you need the money sooner.
-  Waiting also works like insurance against running out if you live a long time.
-- These catch-up ages ignore taxes and what you could earn by investing the early checks.
+  Waiting also works like insurance: if you live a long time, you have a bigger check for those extra years.
+- These catch-up ages ignore taxes, yearly cost-of-living raises (which apply either way), and what you
+  could earn by investing the early checks.
 
 Sources: [SSA: early or late retirement](https://www.ssa.gov/OACT/quickcalc/early_late.html) ·
 [SSA: delayed retirement credits](https://www.ssa.gov/benefits/retirement/planner/delayret.html)
@@ -405,10 +409,10 @@ Sources: [Medicare.gov: avoid late penalties](https://www.medicare.gov/basics/co
 
     with st.expander("Bridge to a bigger Social Security check"):
         st.markdown(f"""
-Stop working when you like, live on the 403(b) for a few years, and claim Social Security later for a bigger check for life.
+Stop working when you like, live on the 403(b) for a few years, and claim Social Security later. Each check is then larger than if you'd claimed early, for the rest of your life, but they start later.
 
 **The catch**
-- You give up years of checks. Waiting from 62 to 70 only comes out ahead if you live past about **{catch_up(62, 70):.0f}**.
+- You give up years of checks ({money(ss62 * 12 * 8)} with your numbers, for 62 → 70). Waiting only comes out ahead in total if you live past about **{catch_up(62, 70):.0f}**.
 - It **spends the 403(b) faster**, leaving less for emergencies, or for heirs if you die early.
 - A market crash in those first years hurts more, because you're selling investments to live on.
 
