@@ -368,8 +368,9 @@ Sources: [IRS Topic 558: early withdrawals](https://www.irs.gov/taxtopics/tc558)
 **The rule**
 - Subsidies are based on **that year's expected income**, not what you used to earn.
 - Income here means AGI **plus all Social Security** (even the untaxed part) plus tax-exempt interest.
-- Up to **400% of the poverty line** (about **{money(4 * rc.FPL_SINGLE)}** for one person), you pay at most
-  about 10% of income for a benchmark silver plan. **Over that line, no subsidy.**
+- If **your income for the year** is at or under **400% of the poverty line** (about **{money(4 * rc.FPL_SINGLE)}**
+  for one person), you pay at most about 10% of your income for a benchmark silver plan, and the subsidy covers the rest.
+- If **your income** is over that line, **no subsidy**: you pay full price.
 
 **What's easy to miss**
 - This is a true **cliff**: earning $1 over the line can cost the **entire** subsidy, often thousands of dollars.
