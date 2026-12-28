@@ -192,6 +192,11 @@ with tab4:
     h = df[["Age", "Working", "MAGI", "Health"]].copy()
     h["Full price"] = [mkt_premium * 12 + oop if (a < 65 and not (w == "Full-time" and employer_health))
                        else None for a, w in zip(h["Age"], h["Working"])]
+    # Flag years before 65, buying your own insurance, with income over the subsidy cliff (400% of the poverty line)
+    # (blank "Full price" cells are NaN in pandas, so test with pd.notna rather than "is not None")
+    h["Over the subsidy line?"] = ["YES – no subsidy" if (pd.notna(fp) and m > 4 * FPL_SINGLE)
+                                   else ("no" if pd.notna(fp) else "—")
+                                   for fp, m in zip(h["Full price"], h["MAGI"])]
     h = h[(h["Age"] <= 67)].set_index("Age")
     st.dataframe(h.style.format({"MAGI": "${:,.0f}", "Health": "${:,.0f}", "Full price": "${:,.0f}"},
                                 na_rep="—"), width="stretch")
@@ -507,7 +512,7 @@ spending from **already-taxed savings**, which doesn't count as income.
 **The catch**
 - Savings you spend now **aren't there later**.
 - Leaving more in the 403(b) means **bigger required withdrawals and taxes** after 75.
-- The Gap before Medicare tab marks the years that go over the line.
+- To see which years go over the line, open the **🏥 Gap before Medicare** tab and check the **"Over the subsidy line?"** column.
 """)
 
     with st.expander("Plan for Medicare's two-year look-back"):
