@@ -399,29 +399,16 @@ Sources: [Covered California: estimating income](https://coveredca.com/support/f
 - The surcharge is a **cliff** too: $1 over a threshold moves you to the next price tier for the whole year.
 - Income at **63** sets your premium at 65, so a big last paycheck or withdrawal then can cost you later.
 
-**2026 surcharge table (single filer)**, based on income from 2024:
+**2026 surcharge (single filer):**
 
-| Your income two years earlier | Part B per month | Part D extra per month | Extra per year vs. standard |
-|---|---|---|---|
-| {money(rc.IRMAA_THRESHOLD)} or less | $202.90 (standard) | $0 | $0 |
-| $109,001 – $137,000 | $284.10 | $14.50 | **$1,148** |
-| $137,001 – $171,000 | $405.80 | $37.50 | **$2,885** |
-| $171,001 – $205,000 | $527.50 | $60.40 | **$4,620** |
-| $205,001 – $499,999 | $649.20 | $83.30 | **$6,355** |
-| $500,000 or more | $689.90 | $91.00 | **$6,936** |
+| Your income two years earlier | Extra cost per year |
+|---|---|
+| {money(rc.IRMAA_THRESHOLD)} or less | $0 |
+| $109,001 – $137,000 | about $1,150 |
+| $137,001 – $171,000 | about $2,900 |
+| Higher | up to about $6,900 |
 
-*"Extra per year" = (Part B − $202.90 + Part D extra) × 12, for one person.*
-
-**Example: the cliff.** Income of $109,000 at 63 means the standard $202.90 at 65. Income of **$109,001** means
-($284.10 − $202.90 + $14.50) × 12 = **$1,148 more for the year**, because of one dollar. One year only:
-the next year's premium is based on the next year's income.
-
-**Example: the look-back.** You retire midway through the year you turn 63, earning $70,000 in salary, and take
-$45,000 from the 403(b) to cover the rest of the year. Income = $115,000, so at 65 you'd pay the $1,148 surcharge.
-Taking $6,000 less from the 403(b) that year (and the rest the next January) would have kept you at $109,000.
-Or, since you stopped working, you could ask SSA to use your lower newer income with form SSA-44.
-
-The dollar thresholds rise with inflation most years ($106,000 in 2025, $109,000 in 2026), so check the current table when it matters.
+Example: income of $109,000 at 63 means no surcharge at 65; **$109,001** means about **$1,150** extra that year.
 - Medicare Advantage often has a lower premium, but can cost more when you're sick and limits your doctors.
 
 Sources: [Medicare.gov: avoid late penalties](https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties) ·
