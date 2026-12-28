@@ -21,6 +21,17 @@ from retirement_core import (
 # Page setup and title
 st.set_page_config(page_title="When should I retire?", page_icon="🌅", layout="wide")
 st.title("When should I retire? 62 · 65 · 67 · 70")
+
+# Big, unmissable notice: every threshold in the app uses single-filer rules.
+st.markdown(
+    """<div style="background:#c4152e;color:#fff;padding:18px 22px;border-radius:10px;margin:6px 0 14px;">
+    <div style="font-size:2rem;font-weight:800;line-height:1.15;">FOR SINGLE PEOPLE ONLY</div>
+    <div style="font-size:1.1rem;margin-top:6px;">This app uses tax and benefit rules for someone filing taxes
+    as <b>single</b>. It is <b>not accurate for married couples</b>: their tax brackets, Social Security tax
+    thresholds, health-subsidy limit and Medicare surcharge are all different, and it doesn't model spousal
+    or survivor benefits.</div></div>""",
+    unsafe_allow_html=True,
+)
 st.caption("Social Security timing, 403(b) withdrawals, taxes, the gap before Medicare, and "
            "how long the money lasts. All amounts in today's dollars; 2026 rules, single filer, California.")
 
